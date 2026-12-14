@@ -1,0 +1,35 @@
+# The two systems under test. Runners read this file; don't hard-code settings in scripts.
+prompt_version: v1
+dataset_version: v1.0
+dataset_sha256_prefix: 0d0161c7fa6a172a
+
+systems:
+  jev:
+    provider: typesafe          # TypeSafe System One API; other providers need a new adapter in runners/jev_adapter.py
+    api_key_env: JEV_API_KEY
+    endpoint: https://api.typesafe.ai/v1/systemone
+    model: jev-1.14.0           # pinned version id, not the moving jev-latest alias
+    timeout_seconds: 60
+    question_file: config/prompts/jev_question_v1.txt
+    instructions_file: config/prompts/router_instructions_v1.txt
+
+  claude-opus:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-opus-4-7
+    max_tokens: 400
+    timeout_seconds: 120
+    thinking: off               # send no `thinking` field
+    effort: default             # send no `effort` / output_config
+    sampling: default           # never send temperature, top_p or top_k (Opus 4.7 rejects them)
+    tool_template: config/route_decision_tool.template.json
+    instructions_file: config/prompts/router_instructions_v1.txt
+    output_file: config/prompts/claude_output_v1.txt
+
+run:
+  repeats_main: 3               # runs A and B (the design doc suggests 5; 3 cuts the Opus cost by 40%)
+  extra_orders: {T1: 1, T2: 2, T3: 2, T4: 2}
+  order_seed: 20261214
+  concurrency: 4
+  max_retries: 3
+  retry_backoff_seconds: [2, 8, 30]

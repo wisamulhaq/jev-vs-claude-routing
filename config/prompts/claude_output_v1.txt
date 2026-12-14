@@ -1,0 +1,3 @@
+Score every route: give each route a probability between 0 and 1 that it is the team that should handle this message. The scores must add up to 1.
+Then set route to the route with the highest score, and give a reason of 25 words or fewer.
+Call the route_decision tool exactly once.

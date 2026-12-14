@@ -1,0 +1,40 @@
+{
+  "product": "Flowboard (fictional project-management SaaS with boards, automations, reports, API, webhooks and integrations)",
+  "version": "v1.0",
+  "routes": [
+    {
+      "id": "billing",
+      "name": "Billing",
+      "description": "Money on an existing subscription: charges, invoices, receipts, refunds, payment methods, failed payments, tax/VAT details, renewals, cancellations and downgrades."
+    },
+    {
+      "id": "technical",
+      "name": "Technical support",
+      "description": "The product is not working as expected, or the customer needs help using or configuring it: errors, bugs, crashes, slowness, integrations, API, webhooks, imports/exports, automations, settings."
+    },
+    {
+      "id": "account_access",
+      "name": "Account & access",
+      "description": "Getting into or controlling access to an account: login problems, password resets, 2FA, SSO sign-in, locked or suspended logins, changing the sign-in email, inviting or removing users, roles and permissions, ownership transfer, account deletion."
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "description": "Buying, expanding or evaluating: pricing for plans not yet bought, upgrades, adding seats, quotes, enterprise contracts, discounts, trials, demos, and which features come with which plan."
+    }
+  ],
+  "tie_break_rules": [
+    {
+      "id": "R1",
+      "rule": "Signing in and access: if someone can't get into their account (wrong or forgotten password, password reset requests, lost or new 2FA device, rejected 2FA codes, locked or suspended account, changed sign-in email), or the request is about who has access (invites, adding or removing users, roles, permissions, ownership, account deletion), route to account_access. But if a sign-in or permissions feature itself visibly malfunctions (an error page, a blank page, endless loading, a button or prompt that doesn't work, a setting that doesn't save or take effect), the person never reached the access stage, so route to technical."
+    },
+    {
+      "id": "R2",
+      "rule": "Money: questions about invoices, receipts, charges, refunds, payment methods, renewals, cancellations or downgrades go to billing, including where to find or change these in the app, and payments that are declined, stuck or failed."
+    },
+    {
+      "id": "R3",
+      "rule": "Access settings: settings that control who can sign in or what users can access (SSO setup, login restrictions, enforced 2FA, roles and permissions) go to account_access. Other configuration (automations, integrations, fields, views, API usage) is technical."
+    }
+  ]
+}

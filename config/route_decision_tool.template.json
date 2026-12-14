@@ -1,0 +1,28 @@
+{
+  "name": "route_decision",
+  "description": "Record the routing decision for the customer message.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "scores": {
+        "type": "object",
+        "description": "Probability (0 to 1) that each route is correct. One key per presented route, in presented order. Values must sum to 1.",
+        "properties": { "__ROUTE_ID__": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "required": ["__ALL_PRESENTED_ROUTE_IDS__"],
+        "additionalProperties": false
+      },
+      "route": {
+        "type": "string",
+        "enum": ["__ALL_PRESENTED_ROUTE_IDS__"],
+        "description": "The route with the highest score."
+      },
+      "reason": {
+        "type": "string",
+        "description": "Why this route, in 25 words or fewer."
+      }
+    },
+    "required": ["scores", "route", "reason"],
+    "additionalProperties": false
+  },
+  "_build_notes": "Generate per call: replace the scores.properties placeholder with one entry per presented route id (in presented order), and fill both required/enum lists with the presented ids in presented order. Keep property order scores, route, reason."
+}

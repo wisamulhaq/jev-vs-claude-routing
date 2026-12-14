@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Run outputs (raw calls, scored tables, manifests)
+results/
+
+# Analysis outputs, label-audit sheets and the write-up
+reports/
+
+# Fixing-test artefacts: the log and the fix prompt versions (the v1 prompts stay tracked)
+fixability/fix_log.csv
+config/prompts/*-fix*.txt
+config/prompts/routes_*-fix*.json
